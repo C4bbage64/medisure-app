@@ -84,6 +84,11 @@
 	font-size: 0.875rem;
 }
 
+.saveFirst {
+	font-style: italic;
+	color: #6b7280;
+}
+
 .reanalyze {
 	margin-top: 0.5rem;
 }

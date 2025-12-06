@@ -397,6 +397,7 @@ export function GlForm({ existingData }: GlFormProps) {
 					riskResult={riskResult}
 					isAnalyzing={isAnalyzing}
 					hasLetter={hasLetter}
+					canGenerateLetter={!!existingData}
 					onAnalyze={handleAnalyzeRisk}
 					onGenerateLetter={() => setShowLetterModal(true)}
 				/>

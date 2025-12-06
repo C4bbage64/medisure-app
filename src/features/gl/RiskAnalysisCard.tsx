@@ -15,6 +15,7 @@ interface RiskAnalysisCardProps {
 	riskResult: RiskResult | null;
 	isAnalyzing: boolean;
 	hasLetter: boolean;
+	canGenerateLetter: boolean;
 	onAnalyze: () => void;
 	onGenerateLetter: () => void;
 }
@@ -36,6 +37,7 @@ export function RiskAnalysisCard({
 	riskResult,
 	isAnalyzing,
 	hasLetter,
+	canGenerateLetter,
 	onAnalyze,
 	onGenerateLetter,
 }: RiskAnalysisCardProps) {
@@ -91,9 +93,15 @@ export function RiskAnalysisCard({
 								<p>
 									This case is high risk. Generate doctor's explanation letter?
 								</p>
-								<Button type="button" variant="outline" onClick={onGenerateLetter}>
-									Generate Letter
-								</Button>
+								{canGenerateLetter ? (
+									<Button type="button" variant="outline" onClick={onGenerateLetter}>
+										Generate Letter
+									</Button>
+								) : (
+									<p className={styles.saveFirst}>
+										Save the request first to generate a letter.
+									</p>
+								)}
 							</div>
 						)}
 
