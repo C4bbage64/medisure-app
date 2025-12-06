@@ -1,37 +1,43 @@
-import Link from "next/link";
+"use client";
+
+import { useRouter } from "next/navigation";
+import { useEffect } from "react";
+import { useConvexAuth } from "@/features/auth";
 
 export default function HomePage() {
+	const { isAuthenticated, isLoading } = useConvexAuth();
+	const router = useRouter();
+
+	useEffect(() => {
+		if (!isLoading) {
+			if (isAuthenticated) {
+				router.push("/dashboard");
+			} else {
+				router.push("/login");
+			}
+		}
+	}, [isAuthenticated, isLoading, router]);
+
 	return (
-		<main className="flex min-h-screen flex-col items-center justify-center bg-gradient-to-b from-[#2e026d] to-[#15162c] text-white">
-			<div className="container flex flex-col items-center justify-center gap-12 px-4 py-16">
-				<h1 className="font-extrabold text-5xl text-white tracking-tight sm:text-[5rem]">
-					Create <span className="text-[hsl(280,100%,70%)]">T3</span> App
-				</h1>
-				<div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-8">
-					<Link
-						className="flex max-w-xs flex-col gap-4 rounded-xl bg-white/10 p-4 text-white hover:bg-white/20"
-						href="https://create.t3.gg/en/usage/first-steps"
-						target="_blank"
-					>
-						<h3 className="font-bold text-2xl">First Steps →</h3>
-						<div className="text-lg">
-							Just the basics - Everything you need to know to set up your
-							database and authentication.
-						</div>
-					</Link>
-					<Link
-						className="flex max-w-xs flex-col gap-4 rounded-xl bg-white/10 p-4 text-white hover:bg-white/20"
-						href="https://create.t3.gg/en/introduction"
-						target="_blank"
-					>
-						<h3 className="font-bold text-2xl">Documentation →</h3>
-						<div className="text-lg">
-							Learn more about Create T3 App, the libraries it uses, and how to
-							deploy it.
-						</div>
-					</Link>
-				</div>
-			</div>
-		</main>
+		<div
+			style={{
+				minHeight: "100vh",
+				display: "flex",
+				alignItems: "center",
+				justifyContent: "center",
+				backgroundColor: "#f8fafc",
+			}}
+		>
+			<div
+				style={{
+					width: "2.5rem",
+					height: "2.5rem",
+					border: "3px solid #e2e8f0",
+					borderTopColor: "#2563eb",
+					borderRadius: "50%",
+					animation: "spin 0.8s linear infinite",
+				}}
+			/>
+		</div>
 	);
 }

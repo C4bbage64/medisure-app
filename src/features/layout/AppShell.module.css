@@ -1,0 +1,201 @@
+.shell {
+	display: flex;
+	min-height: 100vh;
+	background-color: #f1f5f9;
+}
+
+/* Sidebar */
+.sidebar {
+	width: 240px;
+	background-color: #ffffff;
+	border-right: 1px solid #e2e8f0;
+	display: flex;
+	flex-direction: column;
+	position: fixed;
+	top: 0;
+	left: 0;
+	bottom: 0;
+	z-index: 100;
+}
+
+.logo {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	padding: 1.25rem 1.5rem;
+	border-bottom: 1px solid #f1f5f9;
+}
+
+.logoIcon {
+	font-size: 1.5rem;
+}
+
+.logoText {
+	font-size: 1.25rem;
+	font-weight: 700;
+	color: #1e293b;
+}
+
+/* Navigation */
+.nav {
+	flex: 1;
+	padding: 1rem 0.75rem;
+	display: flex;
+	flex-direction: column;
+	gap: 0.25rem;
+}
+
+.navItem {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	padding: 0.75rem 1rem;
+	border-radius: 0.5rem;
+	color: #64748b;
+	text-decoration: none;
+	font-size: 0.875rem;
+	font-weight: 500;
+	transition: all 0.15s ease;
+}
+
+.navItem:hover {
+	background-color: #f8fafc;
+	color: #334155;
+}
+
+.navItemActive {
+	background-color: #eff6ff;
+	color: #2563eb;
+	border-left: 3px solid #2563eb;
+	margin-left: -3px;
+}
+
+.navIcon {
+	font-size: 1.125rem;
+}
+
+.navLabel {
+}
+
+/* Sidebar Footer */
+.sidebarFooter {
+	padding: 1rem 1.5rem;
+	border-top: 1px solid #f1f5f9;
+}
+
+.userInfo {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+}
+
+.userAvatar {
+	width: 36px;
+	height: 36px;
+	border-radius: 50%;
+	background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+	color: #ffffff;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 0.75rem;
+	font-weight: 600;
+}
+
+.userDetails {
+	display: flex;
+	flex-direction: column;
+}
+
+.userName {
+	font-size: 0.875rem;
+	font-weight: 600;
+	color: #1e293b;
+}
+
+.userRole {
+	font-size: 0.75rem;
+	color: #64748b;
+}
+
+/* Main Content Area */
+.mainWrapper {
+	flex: 1;
+	margin-left: 240px;
+	display: flex;
+	flex-direction: column;
+	min-height: 100vh;
+}
+
+/* Top Bar */
+.topBar {
+	background-color: #ffffff;
+	border-bottom: 1px solid #e2e8f0;
+	padding: 0.75rem 1.5rem;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	position: sticky;
+	top: 0;
+	z-index: 50;
+}
+
+.searchWrapper {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	background-color: #f8fafc;
+	border: 1px solid #e2e8f0;
+	border-radius: 0.5rem;
+	padding: 0.5rem 1rem;
+	width: 320px;
+}
+
+.searchIcon {
+	font-size: 0.875rem;
+	opacity: 0.5;
+}
+
+.searchInput {
+	flex: 1;
+	border: none;
+	background: transparent;
+	font-size: 0.875rem;
+	color: #334155;
+	outline: none;
+}
+
+.searchInput::placeholder {
+	color: #94a3b8;
+}
+
+.headerActions {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+.notificationBtn {
+	width: 36px;
+	height: 36px;
+	border-radius: 50%;
+	border: none;
+	background-color: #f8fafc;
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 1rem;
+	transition: background-color 0.15s ease;
+}
+
+.notificationBtn:hover {
+	background-color: #f1f5f9;
+}
+
+/* Main Content */
+.main {
+	flex: 1;
+	padding: 1.5rem;
+}
+
